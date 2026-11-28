@@ -35,7 +35,6 @@ from robot_config import (
     DEFAULT_CARTESIAN_JOG_MM,
     DEFAULT_FEED_STEPS_S,
     DEFAULT_JOINT_JOG_DEG,
-    DEFAULT_ANGULAR_JOG_DEG,
     JOINT_LIMITS_DEG,
     JOINT_NAMES,
     MAX_FEED_STEPS_S,
@@ -69,6 +68,7 @@ class RobotHMI(QMainWindow):
         self.sequence_command_ids: set[int] = set()
         self.cartesian_dirty = False
         self._closing_after_disconnect = False
+        self.movimiento = False
 
         self._build_ui()
         self._refresh_ports()
@@ -122,12 +122,28 @@ class RobotHMI(QMainWindow):
         self.stop_button = QPushButton("PARO")
         self.stop_button.setObjectName("stopButton")
         self.stop_button.clicked.connect(self._send_stop)
+
+        self.moving_button = QPushButton()
+        self.moving_button.setStyleSheet("""
+            QPushButton {
+                background-color: #696969;
+                border: none;
+                border-radius: 16px;
+            }
+        """)
+        self.moving_button.setMaximumWidth(35)
+        self.moving_button.setEnabled(False)
+        self.moving_label = QLabel("Detenido")
+        self.moving_label.setMinimumWidth(130)
+
         toolbar.addWidget(QLabel("Puerto ESP32:"))
         toolbar.addWidget(self.port_combo)
         toolbar.addWidget(self.refresh_ports_button)
         toolbar.addWidget(self.connect_button)
         toolbar.addWidget(self.connection_label)
         toolbar.addStretch(1)
+        toolbar.addWidget(self.moving_button)
+        toolbar.addWidget(self.moving_label)
         toolbar.addWidget(self.home_button)
         toolbar.addWidget(self.goHome_button)
         toolbar.addWidget(self.rest_button)
@@ -373,6 +389,13 @@ class RobotHMI(QMainWindow):
 
     def _on_connected(self, port: str) -> None:
         self._set_connected(True)
+        self.moving_button.setStyleSheet("""
+                    QPushButton {
+                        background-color: #FF0000;
+                        border: none;
+                        border-radius: 16px;
+                    }
+                """)
         self.connection_label.setText(f"Conectado: {port}")
         self.statusBar().showMessage("Puerto serie abierto; consultando estado del ESP32.", 5000)
         self._log("serie", f"Conectado a {port} a 115200 baudios")
@@ -390,6 +413,13 @@ class RobotHMI(QMainWindow):
             self.worker = None
             finished_worker.deleteLater()
         self._set_connected(False)
+        self.moving_button.setStyleSheet("""
+                    QPushButton {
+                        background-color: #696969;
+                        border: none;
+                        border-radius: 16px;
+                    }
+                """)
         self.connection_label.setText("Desconectado")
         if self._closing_after_disconnect:
             self._closing_after_disconnect = False
@@ -429,7 +459,7 @@ class RobotHMI(QMainWindow):
     def _go_rest(self) -> None:
             self._send_command({
                 "cmd": "MOVE",
-                "axes": [0, -110, -110, 0, -15],
+                "axes": [0, -110, 110, 0, 15],
                 "feed": self.feed_spin.value(),
             })
 
@@ -546,6 +576,26 @@ class RobotHMI(QMainWindow):
                 self.position_valid = all(math.isfinite(v) for v in self.current_joints)
             except (KeyError, TypeError, ValueError):
                 self.position_valid = False
+
+        if "moving" in message:
+            if message.get('moving') == True:
+                self.moving_button.setStyleSheet("""
+                            QPushButton {
+                                background-color: #00FF00;
+                                border: none;
+                                border-radius: 16px;
+                            }
+                        """)
+                self.moving_label.setText("Movimiento")
+            else: 
+                self.moving_button.setStyleSheet("""
+                            QPushButton {
+                                background-color: #FF0000;
+                                border: none;
+                                border-radius: 16px;
+                            }
+                        """)  
+                self.moving_label.setText("Detenido")     
 
         if "homed" in message:
             self.homed = bool(message["homed"])

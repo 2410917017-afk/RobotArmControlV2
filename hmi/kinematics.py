@@ -11,6 +11,7 @@ from robot_config import (
     JOINT_LIMITS_DEG,
     KINEMATIC_ZERO_OFFSETS_DEG,
     TCP_OFFSET_MM,
+    KINEMATIC_DIRECTION_SIGNS,
 )
 
 @dataclass(frozen=True)
@@ -62,7 +63,9 @@ def forward(joints_deg: Sequence[float]) -> Pose:
     transform = _identity()
     points: list[tuple[float, float, float]] = [(0.0, 0.0, 0.0)]
     for index, link in enumerate(DH_LINKS):
-        theta = joints_deg[index] + KINEMATIC_ZERO_OFFSETS_DEG[index] + link.theta_offset_deg
+        
+        theta = (KINEMATIC_DIRECTION_SIGNS[index] * joints_deg[index] + KINEMATIC_ZERO_OFFSETS_DEG[index] + link.theta_offset_deg
+    )
         transform = _matmul(
             transform,
             _dh_matrix(link.a_mm, link.d_mm, link.alpha_deg, theta),
