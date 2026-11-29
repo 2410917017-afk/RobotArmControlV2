@@ -1,0 +1,81 @@
+{
+  "format": "robot5dof-teach-v1",
+  "points": [
+    {
+      "name": "P1",
+      "joints_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tool_open": true
+    },
+    {
+      "name": "P2",
+      "joints_deg": [
+        -83.000, 
+        2.000, 
+        5.000,  
+        0.000, 
+        78.000
+      ],
+      "tool_open": true
+    },
+    {
+      "name": "P3",
+      "joints_deg": [
+        -83.0, 27.0, 27.0, 0.0, 31.0
+      ],
+      "tool_open": true
+    },
+    {
+      "name": "P4",
+      "joints_deg": [
+        -83.0, 27.0, 27.0, 0.0, 31.0
+      ],
+      "tool_open": false
+    },
+    {
+      "name": "P5",
+      "joints_deg": [
+        -83.000, 
+        2.000, 
+        5.000,  
+        0.000, 
+        78.000
+      ],
+      "tool_open": false 
+    },
+    {
+      "name": "P6",
+      "joints_deg": [
+        0.0, 17.0, -13.0, 0.0, 81.5
+      ],
+      "tool_open": false
+    },
+    {
+      "name": "P7",
+      "joints_deg": [
+        0.0, 35.0, 12.0, 0.0, 38.5
+      ],
+      "tool_open": false
+    },
+    {
+      "name": "P8",
+      "joints_deg": [
+        0.0, 35.0, 12.0, 0.0, 38.5
+      ],
+      "tool_open": true
+    },
+    {
+      "name": "P9",
+      "joints_deg": [
+        0.0, 0.0, 0.0, 0.0, 0.0
+      ],
+      "tool_open": true
+    }
+
+  ]
+}
