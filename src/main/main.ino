@@ -29,7 +29,7 @@ namespace {
   constexpr uint32_t kPositionReportPeriodMs = 500;
 
   // STEP y DIR están separados por eje.
-  constexpr uint8_t kStepPins[kAxisCount] = {26, 17, 21, 23, 33}; // Cambiar 12 y 14
+  constexpr uint8_t kStepPins[kAxisCount] = {26, 17, 21, 23, 33};
   constexpr uint8_t kDirectionPins[kAxisCount] = {25, 4, 19, 22, 32};
   constexpr int8_t kEnablePins[kAxisCount] = {27, 27, 27, 27, 27};
   constexpr bool kEnableActiveLow = true;
@@ -53,7 +53,7 @@ namespace {
   AxisCalibration kAxis[kAxisCount] = {
     {200, 1, 3.5f, 1, -160.0f, 160.0f},
     {200, 1, 83.3f, 1, -140.0f, 220.0f},
-    {200, 1, 86.6f, 1, -130.0f, 360.0f},
+    {200, 1, 86.6f, 1, -360.0f, 130.0f},
     {200, 1, 4.75f, 1, -180.0f, 180.0f},
     {200, 1, 3.0f, -1, -110.0f, 100.0f},
   };
