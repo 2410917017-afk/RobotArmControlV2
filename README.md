@@ -8,11 +8,11 @@ Firmware Arduino/PlatformIO para cinco motores paso a paso con TB6600. La interf
 ### Parametros DH
 |i|θ|d|a|α|
 |:-:|:-----:|:-:|:-:|:----:|
-|1|0|145.6|25|90|
-|2|90|0|200|0|
-|3|0|0|0|90|
-|4|0|177|0|-90|
-|5|0|0|48|90|
+|1|0|145.0|25|-90|
+|2|-90|0|200|0|
+|3|0|0|0|-90|
+|4|0|187|0|90|
+|5|0|0|0|-90|
 
 ### Relaciones de transmición mecánica
 |Junta|Planetario|Polea|Combinados|Pasos por grado|
@@ -24,30 +24,28 @@ Firmware Arduino/PlatformIO para cinco motores paso a paso con TB6600. La interf
 |J5||20:60|1:3|1.67|
 
 ### Límites articulares 
-Offset articular (Home):
+Posición de descanso (Rest Pos):
 |||
 |--|--|
 |J1|0|
-|J2|195.0|
-|J3|-80|
+|J2|-110|
+|J3|110|
 |J4|0|
-|J5|0|
+|J5|15|
 
 |J1|J2|J3|J4|J5|
 |:--:|:--:|:--:|:--:|:--:|
-|-160 a 160|0 a 210|0 a 160|-166 a 166|-180 a 180|
+|-160 a 160|-140 a 220|-360 a 130|-180 a 180|-100 a 100|
 
 
-- El proyecto apunta a `esp32dev` (ESP32-WROOM DevKit clásico), con el pinout propuesto confirmado por el usuario. STEP: GPIO 26, 17, 21, 23, 33; DIR: GPIO 25, 4, 19, 22, 32; ENABLE compartido: GPIO 27.
+- El proyecto apunta a `esp32dev` (ESP32-WROOM DevKit clásico). STEP: GPIO 26, 17, 21, 23, 33; DIR: GPIO 25, 4, 19, 22, 32; ENABLE compartido: GPIO 27.
 - Si el cableado cambia o cada TB6600 usa ENABLE separado, ajusta `kStepPins`, `kDirectionPins` y `kEnablePins` en `src/main.cpp`.
 - Configuración de microstepping: paso completo, M0/M1/M2 en LOW en cada TB6600. El firmware usa 200 pasos/vuelta de motor en todos los ejes; el tamaño NEMA no cambia ese cálculo.
 - Reducciones motor:eje de salida para los cinco ejes: 3.5, 83.3, 86.6, 4.75 y 3. Los ángulos de `axes` son ángulos de articulación/eje de salida; los pasos calculados del motor incorporan la reducción.
 - Con paso completo, el incremento angular por paso queda aproximadamente en 0.514°, 0.0216°, 0.0416°, 0.379° y 0.600° por eje, respectivamente. Las estimaciones reportadas se cuantizan a esos pasos.
 - Los cinco sentidos comienzan en `+1`. Cambia `directionSign` a `-1` en el eje correspondiente si el sentido físico no coincide.
-- Los límites iniciales son +/-10 grados respecto al origen lógico de encendido. Son una protección temporal para ensayos pequeños y deben ajustarse por eje tras revisar el rango mecánico real.
 - ENABLE se activa al arrancar para mantener la pose y sigue activo para sostener torque. Ajusta el límite de corriente de cada DRV8825 al motor y a la refrigeración antes de energizarlos.
-- El servo usa `kToolPin = 13`, cerrado=0° y abierto=55°, valores confirmados por el usuario. Cambia el GPIO si modificas el cableado.
-- Alimenta el servo con una fuente adecuada para su corriente y une la tierra de esa fuente con GND del ESP32. No alimentes un servo de carga desde el pin 3V3 del ESP32.
+- El servo usa `kToolPin = 13`, cerrado=0° y abierto=50°. Cambia el GPIO si modificas el cableado.
 
 ## Referencia y limitaciones
 
