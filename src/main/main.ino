@@ -37,8 +37,10 @@ namespace {
 
   // Pin y recorrido: cerrado=0°, abierto=55°.
   constexpr int8_t kToolPin = 13;
-  constexpr uint8_t kToolOpenAngle = 45;
+  constexpr uint8_t kToolOpenAngle = 40;
   constexpr uint8_t kToolClosedAngle = 0;
+
+  constexpr uint8_t PIN_STOP = 18;
 
   struct AxisCalibration {
     uint16_t fullStepsPerMotorRevolution;
@@ -129,6 +131,15 @@ namespace {
     response["code"] = code;
     response["id"] = id;
     writeJsonLine(response);
+  }
+
+  void activarParoEmergencia() {
+    for (int i = 0; i < kAxisCount; i++) {
+      if (steppers[i]) {
+        // Detiene los pulsos de inmediato y establece la posición en 0
+        steppers[i]->forceStopAndNewPosition(0);
+      }
+    }
   }
 
   void sendAck(const char* command, uint32_t id) {
@@ -393,8 +404,7 @@ namespace {
           case CMD_STOP:
             activeCommandId = command.id;
             activeMoveCommandId = command.id;
-            for (uint8_t i = 0; i < kAxisCount; ++i) steppers[i]->stopMove();
-            sendPosition("stopping");
+            activarParoEmergencia();
             break;
 
           case CMD_HOME:
@@ -439,6 +449,9 @@ namespace {
 
 void setup() {
   Serial.begin(kBaudRate);
+
+  pinMode(PIN_STOP, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(PIN_STOP), activarParoEmergencia, RISING);
 
   stepperEngine.init();
   for (uint8_t i = 0; i < kAxisCount; ++i) {
