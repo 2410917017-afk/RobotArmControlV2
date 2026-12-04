@@ -77,7 +77,7 @@ class RobotHMI(QMainWindow):
         self.poll_timer = QTimer(self)
         self.poll_timer.timeout.connect(self._send_status)
         self.poll_timer.start(1000)
-        #eef2f5
+        
     def _build_ui(self) -> None:
         self.setStyleSheet("""
             QMainWindow, QWidget { background: #00011a; color: #F5F5DC; }

@@ -6,6 +6,7 @@
 {"cmd":"TOOL","id":5,"tool":true}
 {"cmd":"TOOL","id":6,"tool":false}
 */
+
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #include <ESP32Servo.h>
@@ -51,7 +52,7 @@ namespace {
     float maximumJointDegrees;
   };
 
-  // Reducciones de la tabla para las cinco articulaciones.
+  //El formato es: {pasos por vuelta del motor, micropasos, reducción mecánica, sentido de giro, límite inferior, límite superior}
   AxisCalibration kAxis[kAxisCount] = {
     {200, 1, 3.5f, 1, -160.0f, 160.0f},
     {200, 1, 83.3f, 1, -140.0f, 220.0f},
