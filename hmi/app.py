@@ -272,6 +272,7 @@ class RobotHMI(QMainWindow):
         self.gripper_button = QPushButton("Abrir gripper")
         self.gripper_button.clicked.connect(self._toggle_gripper)
         self.gripper_state_label = QLabel("Estado desconocido")
+        self.gripper_state_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         gripper_layout.addWidget(self.gripper_button)
         gripper_layout.addWidget(self.gripper_state_label)
 
