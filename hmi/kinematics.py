@@ -65,7 +65,7 @@ def forward(joints_deg: Sequence[float]) -> Pose:
     for index, link in enumerate(DH_LINKS):
         
         theta = (KINEMATIC_DIRECTION_SIGNS[index] * joints_deg[index] + KINEMATIC_ZERO_OFFSETS_DEG[index] + link.theta_offset_deg
-    )
+        )
         transform = _matmul(
             transform,
             _dh_matrix(link.a_mm, link.d_mm, link.alpha_deg, theta),

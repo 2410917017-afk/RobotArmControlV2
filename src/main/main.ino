@@ -426,7 +426,7 @@ namespace {
             sendPosition("tool");
             break;
 
-          case CMD_STATUS:
+          case CMD_STATUS:    
             sendPosition("status", command.id);
             break;
         }
@@ -451,8 +451,6 @@ namespace {
 void setup() {
   Serial.begin(kBaudRate);
 
-  pinMode(PIN_STOP, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(PIN_STOP), activarParoEmergencia, RISING);
 
   stepperEngine.init();
   for (uint8_t i = 0; i < kAxisCount; ++i) {

@@ -183,6 +183,8 @@ class RobotHMI(QMainWindow):
         self.joint_step.setDecimals(1)
         self.joint_step.setSingleStep(0.5)
         self.joint_step.setValue(DEFAULT_JOINT_JOG_DEG)
+        self.joint_step.setSuffix("°")
+
         self.feed_spin = QSpinBox()
         self.feed_spin.setRange(1, MAX_FEED_STEPS_S)
         self.feed_spin.setValue(DEFAULT_FEED_STEPS_S)

@@ -30,7 +30,7 @@ DH_LINKS = (
 # Offset mecánico entre el cero lógico de arranque del ESP32 y DH theta=0.
 # Ajustar cuando se conozca la pose física usada al encender.
 KINEMATIC_ZERO_OFFSETS_DEG = (0.0, -90.0, 0.0, 0.0, 0.0)
-TCP_OFFSET_MM = (0.0, 0.0, 50.0)
+TCP_OFFSET_MM = (0.0, 0.0, 100.0)
 KINEMATIC_DIRECTION_SIGNS = (1, 1, 1, 1, 1)
 
 DEFAULT_FEED_STEPS_S = 1000
